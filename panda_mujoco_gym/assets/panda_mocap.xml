@@ -224,11 +224,29 @@
                         <geom mesh="hand_4" material="off_white" class="visual"/>
                         <geom mesh="hand_c" class="collision"/>
   
-                        <!-- refer to the panda_grasptarget in panda.urdf in panda_gym -->
+                                                <!-- refer to the panda_grasptarget in panda.urdf in panda_gym -->
                         <body name="ee_center_body" pos="0 0 0.105">
                             <site name='ee_center_site' size="0.01" group="3"/>
                         </body>
-  
+
+                        <!-- RealSense D435 Camera (Eye-in-hand, Overhead Mount, Facing Down) -->
+                        <!-- 相机安装在手爪正上方，朝下看夹爪与桌面区域 -->
+                        <body name="camera_link" pos="0.025 0 0.01" quat="0.707 0 0 0.707">
+                            <inertial mass="0.072" pos="0 0 0" diaginertia="0.001 0.001 0.001"/>
+
+                            <!-- Camera body -->
+                            <geom name="camera_body" type="box" size="0.04 0.01 0.01"
+                                  rgba="0.2 0.2 0.2 1" pos="0 0 0" class="visual"/>
+                            
+                            <!-- Camera lens -->
+                            <geom name="camera_lens" type="cylinder" size="0.003 0.001"
+                                  rgba="0.05 0.05 0.05 1" pos="0.03 0 0" euler="1.57 0 0" class="visual"/>
+                            
+                            <!-- 相机传感器 -->
+                            <camera name="realsense_rgb" pos="0 0 0" quat="0 1 0 0" fovy="69"/>
+                            <camera name="realsense_depth" pos="0 0 0" quat="0 1 0 0" fovy="69"/>
+                        </body>
+
                         <body name="left_finger" pos="0 0 0.0584">
                           <inertial mass="0.015" pos="0 0 0" diaginertia="2.375e-6 2.375e-6 7.5e-7"/>
                           <joint name="finger_joint1" class="finger"/>

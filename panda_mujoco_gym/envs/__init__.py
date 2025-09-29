@@ -1,2 +1,3 @@
 from panda_mujoco_gym.envs.shelf_pnp import FrankaShelfPNPEnv
+from panda_mujoco_gym.envs.vision_shelf_pnp import VisionBasedFrankaShelfPNPEnv
 

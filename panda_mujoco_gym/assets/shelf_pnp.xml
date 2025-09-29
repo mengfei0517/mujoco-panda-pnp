@@ -13,7 +13,7 @@
     <visual>
       <headlight diffuse="0.6 0.6 0.6" ambient="0.3 0.3 0.3" specular="0 0 0"/>
       <rgba haze="0.15 0.25 0.35 1"/>
-      <global azimuth="120" elevation="-20"/>
+      <global azimuth="120" elevation="-20" offwidth="1280" offheight="960"/>
     </visual>
   
     <asset>
@@ -25,6 +25,21 @@
     <worldbody>
       <light pos="0 0 1.5" dir="0 0 -1" directional="true"/>
       <camera name="watching" pos="1.669 -1.154 1.019" xyaxes="0.644 0.765 0.000 -0.250 0.210 0.945"/>
+
+      <!-- 全局监控相机 - 固定在工作区域上方，俯视整个场景 -->
+      <body name="global_camera_mount" pos="1.0 0 1.5">
+        <inertial mass="0.1" pos="0 0 0" diaginertia="0.001 0.001 0.001"/>
+        
+        <!-- 相机支架 -->
+        <geom name="camera_mount" type="box" size="0.05 0.05 0.1"
+              rgba="0.3 0.3 0.3 1" pos="0 0 -0.05"/>
+        
+        <!-- 全局RGB相机 - 俯视角度，能看到机械臂、桌面和货架 -->
+        <camera name="global_rgb" pos="0 0 0" quat="0 1 0 0" fovy="60"/>
+        
+        <!-- 全局深度相机 -->
+        <camera name="global_depth" pos="0 0 0" quat="0 1 0 0" fovy="60"/>
+      </body>
 
       <geom name="floor" size="0 0 0.05" type="plane" material="groundplane"/>
 
